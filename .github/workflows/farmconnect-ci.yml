@@ -1,0 +1,31 @@
+name: FarmConnect CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: List project files
+        run: ls -la
+
+      - name: Check required files
+        run: |
+          for file in README.md prices.csv; do
+            if [[ ! -f "$file" ]]; then
+              echo "::error::$file is missing"
+              exit 1
+            fi
+          done
+
+      - name: Print build result
+        run: echo "FarmConnect build passed"
