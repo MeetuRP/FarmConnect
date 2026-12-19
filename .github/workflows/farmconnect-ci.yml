@@ -20,12 +20,8 @@ jobs:
 
       - name: Check required files
         run: |
-          for file in README.md prices.csv; do
-            if [[ ! -f "$file" ]]; then
-              echo "::error::$file is missing"
-              exit 1
-            fi
-          done
+          test -f prices.csv || {echo "prices.csv is missing" ; exit 1}
+          test -f README.md || {echo "README.md is missing" ; exit 1}
 
       - name: Print build result
         run: echo "FarmConnect build passed"
